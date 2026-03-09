@@ -1,1 +1,182 @@
-<h1>Happy Birthday ❤️</h1>
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>我们的故事</title>
+
+<link rel="icon" type="image/png" sizes="32x32" href="images/icon.png">
+<link rel="icon" type="image/png" sizes="16x16" href="images/icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="images/icon.png">
+<link rel="stylesheet" href="css/style.css">
+
+<!-- 字体升级 -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
+
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts-wordcloud/dist/echarts-wordcloud.min.js"></script>
+</head>
+
+<body>
+
+<!-- 背景光斑层 -->
+<div class="bg-blur"></div>
+<canvas id="petalCanvas"></canvas>
+
+<!-- 首页 -->
+<section id="home" class="page active hero gradient-home">
+<div class="floating-light"></div>
+<div class="center">
+<h1 class="main-title" data-aos="fade-up">我们的故事</h1>
+<p class="subtitle" data-aos="fade-up" data-aos-delay="200">
+From the day I met you
+</p>
+<button onclick="goLogin()" data-aos="fade-up" data-aos-delay="400">
+进入
+</button>
+</div>
+</section>
+
+<!-- 登录 -->
+<section id="login" class="page gradient-home">
+<div class="center login-box">
+<h2 id="question">问题加载中...</h2>
+
+<div class="login-input-group">
+<input id="password" placeholder="请输入答案">
+<button onclick="checkLogin()">进入</button>
+</div>
+
+<p id="login-error"></p>
+</div>
+</section>
+
+<!-- 主界面 -->
+<section id="main" class="page">
+
+<nav>
+<span onclick="showSection('days')" data-section="days">我们</span>
+<span onclick="showSection('timeline')" data-section="timeline">时间线</span>
+<span onclick="showSection('chat')" data-section="chat">聊天</span>
+<span onclick="showSection('mapSection')" data-section="mapSection">足迹</span>
+<span onclick="showSection('letter')" data-section="letter">信</span>
+</nav>
+
+<div class="content wrapper">
+
+<div id="days" class="content-section gradient-home">
+<h2 class="section-title">我们已经认识</h2>
+<div class="days-number" id="daysNumber"></div>
+<p class="days-text">天</p>
+</div>
+
+<div id="timeline" class="content-section gradient-timeline">
+<h2 class="section-title">我们的故事</h2>
+<div id="timelineMasonry" class="masonry"></div>
+<div id="timelineLoading" class="loading">未来更多...</div>
+</div>
+
+<div id="chat" class="content-section gradient-chat">
+
+<h2 class="section-title">我们的聊天</h2>
+
+<!-- 统计卡片 -->
+<div class="card-row">
+
+<div class="stat-card">
+<h3>我们的对话</h3>
+<p id="statTotal" class="stat-main">--</p>
+<p id="statChars" class="stat-sub">--</p>
+</div>
+
+<div class="stat-card">
+<h3>最常说的话</h3>
+<p id="statWord" class="stat-main">--</p>
+<p id="statWordCount" class="stat-sub">--</p>
+</div>
+
+<div class="stat-card">
+<h3>最热闹的时光</h3>
+<p id="statMonth" class="stat-main">--</p>
+<p id="statMonthCount" class="stat-sub">--</p>
+</div>
+
+</div>
+
+
+<!-- 聊天时段 -->
+<div class="chart-block">
+
+<div class="chart-header">
+<h3>聊天时段</h3>
+
+<div class="switch">
+<button class="switch-btn active" onclick="switchHour('24h',this)">24h</button>
+<button class="switch-btn" onclick="switchHour('month',this)">月份</button>
+</div>
+
+</div>
+
+<div id="chatHourChart" class="chart"></div>
+
+</div>
+
+
+<!-- 情绪变化 -->
+<div class="chart-block">
+
+<div class="chart-header">
+<h3>情绪变化</h3>
+
+<div class="switch">
+<button class="switch-btn active" onclick="switchEmotion('24h',this)">24h</button>
+<button class="switch-btn" onclick="switchEmotion('month',this)">月份</button>
+</div>
+
+</div>
+
+<div id="emotionChart" class="chart"></div>
+
+</div>
+
+
+<!-- 词云 -->
+<div class="chart-block">
+<h3 class="chart-title">聊天词云</h3>
+<div id="wordcloud"></div>
+</div>
+
+</div>
+
+<div id="mapSection" class="content-section gradient-map">
+<h2 class="section-title">我们的足迹</h2>
+<div class="map-container">
+<img id="chinaMapImg" src="images/china_map.png" class="china-map">
+<div id="mapPoints"></div>
+</div>
+</div>
+
+<div id="letter" class="content-section gradient-letter">
+<h2 class="section-title">给你的话</h2>
+<div class="letter-box" id="letterText"></div>
+<div class="heartbeat">
+<svg viewBox="0 0 512 512" width="80">
+<path fill="#ff8fa3"
+d="M256 456
+C230 430 180 390 130 340
+C70 280 70 200 130 160
+C180 125 220 145 256 190
+C292 145 332 125 382 160
+C442 200 442 280 382 340
+C332 390 282 430 256 456Z"/>
+</svg>
+</div>
+
+</div>
+</section>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
